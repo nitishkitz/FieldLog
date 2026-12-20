@@ -1,1 +1,19 @@
-{"expo":{"name":"FieldLog","slug":"fieldlog","version":"1.0.0","userInterfaceStyle":"light","android":{"package":"app.fieldlog.visits"}}}
+{
+  "expo": {
+    "name": "FieldLog",
+    "slug": "fieldlog",
+    "version": "1.0.0",
+    "userInterfaceStyle": "light",
+    "android": { "package": "app.fieldlog.visits" },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Take a shop photo for this visit.",
+          "photosPermission": "Attach a shop photo to this visit.",
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}

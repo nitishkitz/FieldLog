@@ -103,3 +103,27 @@ test("storage failure never publishes an unsaved visit", async () => {
   await assert.rejects(q.add({ shop: "A" }));
   assert.deepEqual(f.rows(), []);
 });
+
+test("photo reference and visit ID survive a failed upload and restart", async () => {
+  const f = fixture();
+  let first;
+  const q = f.boot(async (row) => {
+    first = row;
+    throw Error("server offline");
+  });
+  await q.add({ shop: "City Mart", photo: "file:///documents/shop.jpg" });
+  await run(q);
+  let sent;
+  const reopened = f.boot(async (row) => {
+    sent = row;
+  });
+  await reopened.load();
+  await reopened.drain(
+    () => true,
+    () => {},
+    true,
+  );
+  assert.equal(sent.id, first.id);
+  assert.equal(sent.photo, "file:///documents/shop.jpg");
+  assert.ok(f.rows()[0].synced);
+});
